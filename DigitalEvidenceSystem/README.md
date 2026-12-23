@@ -1,92 +1,120 @@
-# Digital Evidence System
+# Digital Evidence Management System
 
-Encrypt, hash and digitally sign digital evidence, verify its integrity, and keep a
-tamper-evident chain of custody.
+A secure web-based application designed to store, manage, and protect digital evidence while maintaining its integrity and chain of custody.
 
-```
+## Project Overview
+
+The Digital Evidence Management System provides a platform for securely handling digital evidence such as images, videos, and documents. It uses encryption, hashing, and digital signatures to protect evidence and help verify that it has not been tampered with.
+
+## Key Features
+
+- **Secure Evidence Storage:** Upload and manage digital evidence.
+- **AES-256-GCM Encryption:** Protects stored evidence using encryption.
+- **SHA-256 Hashing:** Verifies the integrity of digital evidence.
+- **Digital Signatures:** Supports digital signing of evidence.
+- **User Authentication:** Firebase-based user authentication.
+- **Chain of Custody:** Maintains records of evidence handling and activities.
+- **Audit Records:** Uses HMAC-SHA-256 to help detect unauthorized changes to audit records.
+
+## Technologies Used
+
+| Component | Technologies |
+|---|---|
+| Frontend | React, Vite, Tailwind CSS |
+| Backend | Python, Flask |
+| Database | SQLite |
+| Authentication | Firebase |
+| Encryption | AES-256-GCM |
+| Hashing | SHA-256 |
+| Digital Signatures | ML-DSA-65 |
+| Audit Integrity | HMAC-SHA-256 |
+
+## Project Structure
+
+```text
 DigitalEvidenceSystem/
-  backend/    Flask API (app.py, database.py, requirements.txt)  -> http://127.0.0.1:5000
-  frontend/   React + Vite + Tailwind + Firebase Auth            -> http://localhost:5173
-  storage/    Created/used by the backend (evidence, keys, hashes, database)
+│
+├── backend/
+│   ├── app.py
+│   ├── database.py
+│   └── requirements.txt
+│
+├── frontend/
+│   ├── src/
+│   ├── public/
+│   ├── package.json
+│   └── index.html
+│
+└── README.md
 ```
 
-Pages: `/` landing, `/login`, `/signup`, `/forgot-password`, `/dashboard` (login required).
+## Installation and Setup
 
----
+### 1. Clone the Repository
 
-## 1. Run the backend (Terminal 1)
+```bash
+git clone https://github.com/prapthi-ng/digital-evidence-management-system.git
+```
+
+### 2. Navigate to the Project
+
+```bash
+cd digital-evidence-management-system/DigitalEvidenceSystem
+```
+
+### 3. Backend Setup
+
+```bash
+cd backend
+python -m venv venv
+```
+
+Activate the virtual environment:
 
 Windows:
-```
-cd DigitalEvidenceSystem\backend
-python -m venv venv
+```bash
 venv\Scripts\activate
+```
+
+Install dependencies:
+
+```bash
 pip install -r requirements.txt
-python database.py
+```
+
+Start the backend:
+
+```bash
 python app.py
 ```
-Mac / Linux: use `source venv/bin/activate` instead of `venv\Scripts\activate`.
 
-* Run these commands from inside the `backend` folder (the code uses `../storage`).
-* `python database.py` creates the database tables. It is safe to run more than once.
-* You should see the server running on http://127.0.0.1:5000
+### 4. Frontend Setup
 
-## 2. Set up Firebase (one time)
+Open another terminal:
 
-1. Open https://console.firebase.google.com and click **Add project**.
-2. **Build > Authentication > Get started > Sign-in method** -> enable **Email/Password** -> Save.
-3. **Project settings** (gear icon) **> General > Your apps** -> click the web icon `</>` ->
-   register the app -> copy the values from `firebaseConfig`.
-4. In the `frontend` folder copy `.env.example` to `.env` and paste the six values:
-   ```
-   VITE_FIREBASE_API_KEY=...
-   VITE_FIREBASE_AUTH_DOMAIN=...
-   VITE_FIREBASE_PROJECT_ID=...
-   VITE_FIREBASE_STORAGE_BUCKET=...
-   VITE_FIREBASE_MESSAGING_SENDER_ID=...
-   VITE_FIREBASE_APP_ID=...
-   ```
-5. Optional: **Authentication > Templates** lets you edit the password-reset email.
-6. When you deploy, add your domain under **Authentication > Settings > Authorized domains**
-   (`localhost` is already allowed).
-
-Notes
-* A Firebase web API key identifies your project; it is not a password. Still, `.env` is in
-  `.gitignore` so it is not committed by accident.
-* If `.env` is missing, the login pages show a "Firebase is not set up yet" message.
-* Password-reset emails can arrive in spam. For privacy the app shows the same message whether
-  or not the email has an account.
-
-## 3. Run the frontend (Terminal 2)
-
-Windows:
-```
-cd DigitalEvidenceSystem\frontend
-copy .env.example .env
+```bash
+cd frontend
 npm install
+```
+
+Configure the required Firebase environment variables in your local `.env` file.
+
+Start the frontend:
+
+```bash
 npm run dev
 ```
-Mac / Linux: `cp .env.example .env`
 
-Fill in `.env` (step 2), **restart** `npm run dev` after any change to it, then open
-http://localhost:5173
+## Future Enhancements
 
-## Using the dashboard
+- Integration with additional digital forensic tools.
+- Enhanced access control and backend authentication.
+- Improved evidence tracking and reporting.
 
-* **Chain of Custody** shows the 3 newest records first. Use **Show more** to see older
-  records and **Show less** to collapse. To change how many show by default, edit
-  `RECENT_RECORDS_LIMIT` at the top of `frontend/src/pages/Dashboard.jsx`.
+## Author
 
-## What changed from your original project
+**Prapthi N G**
 
-* `backend/` - unchanged (only `requirements.txt` added).
-* `frontend/src/pages/Dashboard.jsx` - your original `App.jsx`, same logic and layout, plus:
-  user name/email and **Log out** in the header, and the newest-first, show more/less list.
-* `frontend/src/index.css` - defines `.form-input` (it was used but never defined).
-* New: landing page, login, signup, forgot password, Firebase auth, route protection.
+Computer Science and Engineering Student
 
-## Known limitation
-
-Firebase login protects the website pages. The Flask endpoints themselves are not yet
-checking a Firebase token, so anyone who can reach the API directly can call them.
-Verifying the Firebase ID token in Flask would fix this.
+GitHub: [prapthi-ng](https://github.com/prapthi-ng)
